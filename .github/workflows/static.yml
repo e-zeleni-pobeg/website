@@ -2,7 +2,11 @@ name: Deploy static content to Pages
 
 on:
   push: # automatic rebuild
-    branches: ["main"]
+    branches:
+      - 'main'
+    paths:
+      - 'src/**'
+      - '.github/workflows/pages.yml'
   workflow_dispatch: # manual rebuild
 
 permissions:
