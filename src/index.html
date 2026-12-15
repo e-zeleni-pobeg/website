@@ -4,10 +4,32 @@
 <head>
   <meta charset="utf-8">
   <title>Zeleni Pobeg na Gimnaziji Vič (Erasmus+)</title>
+  <link rel="stylesheet" href="./style.css">
 </head>
 
 <body>
-  <p>Hello, World!</p>
+  <div id="gallery"></div>
+  <script>
+    const gallery = document.getElementById("gallery");
+    fetch("./photos.json").then(r => r.json()).then(days => {
+      for (const [date, urls] of Object.entries(days)) {
+        const group = document.createElement("div");
+        group.className = "day-group";
+        const h2 = document.createElement("h2");
+        h2.textContent = date;
+        const row = document.createElement("div");
+        row.className = "day-row";
+        for (const url of urls) {
+          const img = document.createElement("img");
+          img.src = url;
+          row.append(img);
+        }
+        group.append(h2, row);
+        gallery.append(group);
+      }
+    });
+  </script>
+
 </body>
 
 </html>
